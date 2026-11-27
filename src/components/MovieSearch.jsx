@@ -23,24 +23,27 @@ function MovieSearch() {
     };
 
     return (
-        <div>
-            <form onSubmit={handleSearch}>
+        <div className="search-page">
+            <h1>Search Movies</h1>
+            <form className="search-form" onSubmit={handleSearch}>
                 <input
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Search for a movie..."
+                    placeholder="Search by genre..."
                 />
                 <button type="submit">Search</button>
             </form>
 
-            {results.length > 0 && results.map(movie => (
-                <div className="movie-card" key={movie.id}>
-                    <h2>{movie.title}</h2>
-                    <p>{movie.genre}</p>
-                    <p>{movie.releaseDate}</p>
-                </div>
-            ))}
+            <div className="movie-grid">
+                {results.length > 0 && results.map(movie => (
+                    <div className="movie-card" key={movie.id}>
+                        <h2>{movie.title}</h2>
+                        <p>{movie.genre}</p>
+                        <p>{movie.releaseDate}</p>
+                    </div>
+                ))}
+            </div>
         </div>
     )
 }

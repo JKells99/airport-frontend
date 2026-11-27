@@ -3,3 +3,154 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+body {
+  background: #FFF8E8;
+  color: #2B2B2B;
+  font-family: system-ui, sans-serif;
+}
+
+nav {
+  background: #F96167;
+  padding: 16px 32px;
+  display: flex;
+  gap: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.add-movie-page {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 0 32px;
+}
+
+.add-movie-page h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #F96167;
+  margin-bottom: 24px;
+}
+
+.add-movie-form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.add-movie-form label {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.add-movie-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0d9c8;
+  border-radius: 8px;
+  background: #FFF8E8;
+  color: #2B2B2B;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-movie-form input:focus {
+  border-color: #F96167;
+}
+
+.add-movie-form button {
+  padding: 12px;
+  background: #F96167;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-movie-form button:hover {
+  background: #e04e54;
+}
+
+.search-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 32px;
+}
+
+.search-page h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #F96167;
+  margin-bottom: 24px;
+}
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e0d9c8;
+  border-radius: 8px;
+  background: #fff;
+  color: #2B2B2B;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-form input:focus {
+  border-color: #F96167;
+}
+
+.search-form button {
+  padding: 10px 24px;
+  background: #F96167;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-form button:hover {
+  background: #e04e54;
+}
+
+.add-movie-message {
+  margin-top: 16px;
+  padding: 12px;
+  background: #F9E795;
+  border-radius: 8px;
+  text-align: center;
+  color: #2B2B2B;
+  font-weight: 500;
+}

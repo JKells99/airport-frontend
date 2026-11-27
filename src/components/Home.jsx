@@ -14,10 +14,14 @@ function Home() {
         });
     }, []);
 
+    const handleDelete = (movieId) => {
+        setMovies(movies.filter(movie => movie.movieId !== movieId))
+    }
+
   return (
     <div className="movie-grid">
         {movies.map(movie =>(
-        <MovieCard key={movie.id} movie={movie} />
+        <MovieCard key={movie.movieId} movie={movie} onDelete={handleDelete} />
     ))}
     </div>
     
