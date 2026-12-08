@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import EntityPanel from '../components/admin/EntityPanel';
+import FlightDetails from '../components/admin/FlightDetails';
+import AddPassengerToFlight from '../components/admin/AddPassengerToFlight';
+import UserManagement from '../components/admin/UserManagement';
 
 const ENTITIES = [
   {
@@ -86,25 +89,66 @@ const ENTITIES = [
   },
 ];
 
+const EXTRA_TABS = [
+  { key: 'flightDetails', label: 'Flight Info' },
+  { key: 'addPassenger', label: 'Add Passenger to Flight' },
+  { key: 'users', label: 'Users' },
+];
+
 export default function Admin() {
   const [activeTab, setActiveTab] = useState('flights');
+  const [selectedFlightId, setSelectedFlightId] = useState(null);
   const entity = ENTITIES.find(e => e.key === activeTab);
 
+  function handleViewFlight(flightId) {
+    setSelectedFlightId(flightId);
+    setActiveTab('flightDetails');
+  }
+
+  function renderContent() {
+    if (activeTab === 'flightDetails') {
+      if (!selectedFlightId) return <div className="empty">Select a flight from the Flights tab to view details</div>;
+      return <FlightDetails flightId={selectedFlightId} onBack={() => setActiveTab('flights')} />;
+    }
+    if (activeTab === 'addPassenger') {
+      return <AddPassengerToFlight />;
+    }
+    if (activeTab === 'users') {
+      return <UserManagement />;
+    }
+    return <EntityPanel entity={entity} onViewFlight={handleViewFlight} />;
+  }
+
   return (
-    <div className="admin-page">
-      <h1 className="admin-title">Admin Dashboard</h1>
-      <div className="admin-tabs">
-        {ENTITIES.map(e => (
-          <button
-            key={e.key}
-            className={`admin-tab ${activeTab === e.key ? 'active' : ''}`}
-            onClick={() => setActiveTab(e.key)}
-          >
-            {e.label}
-          </button>
-        ))}
-      </div>
-      <EntityPanel entity={entity} />
+    <div className="admin-layout">
+      <aside className="admin-sidebar">
+        <h2 className="admin-sidebar-title">Admin</h2>
+        <nav className="admin-nav">
+          <span className="admin-nav-group">Entities</span>
+          {ENTITIES.map(e => (
+            <button
+              key={e.key}
+              className={`admin-nav-item ${activeTab === e.key ? 'active' : ''}`}
+              onClick={() => setActiveTab(e.key)}
+            >
+              {e.label}
+            </button>
+          ))}
+          <span className="admin-nav-group">Tools</span>
+          {EXTRA_TABS.map(e => (
+            <button
+              key={e.key}
+              className={`admin-nav-item ${activeTab === e.key ? 'active' : ''}`}
+              onClick={() => setActiveTab(e.key)}
+            >
+              {e.label}
+            </button>
+          ))}
+        </nav>
+      </aside>
+      <main className="admin-content">
+        {renderContent()}
+      </main>
     </div>
   );
 }

@@ -13,16 +13,21 @@ async function request(method, path, body) {
   if (body) opts.body = JSON.stringify(body);
   const res = await fetch(`${API_URL}${path}`, opts);
   if (method === 'DELETE') return;
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || 'Request failed');
-  return data;
+  const text = await res.text();
+  if (!res.ok) {
+    const parsed = text ? JSON.parse(text) : {};
+    throw new Error(parsed.message || 'Request failed');
+  }
+  return text ? JSON.parse(text) : null;
 }
 
 export const api = {
   flights: {
     getAll: () => request('GET', '/flights'),
+    getOne: (id) => request('GET', `/flights/${id}`),
     create: (body) => request('POST', '/flights', body),
     update: (id, body) => request('PATCH', `/flights/${id}`, body),
+    addPassenger: (flightId, passengerId) => request('PATCH', `/flights/${flightId}/add-passenger/${passengerId}`),
   },
   airports: {
     getAll: () => request('GET', '/airports'),
@@ -45,6 +50,10 @@ export const api = {
   aircrafts: {
     getAll: () => request('GET', '/aircrafts'),
     create: (body) => request('POST', '/aircrafts', body),
+  },
+  users: {
+    getAll: () => request('GET', '/users'),
+    updateRole: (id, role) => request('PATCH', `/users/${id}/role`, { role }),
   },
   passengers: {
     getAll: () => request('GET', '/passengers'),

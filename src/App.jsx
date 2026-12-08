@@ -15,6 +15,7 @@ function App() {
   const [user, setUser] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
   const [tokenVersion, setTokenVersion] = useState(0)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const token = sessionStorage.getItem('token')
@@ -32,6 +33,8 @@ function App() {
       })
       .finally(() => setAuthLoading(false))
   }, [tokenVersion])
+
+  useEffect(() => { setMenuOpen(false) }, [location.pathname])
 
   useEffect(() => {
     if (!user) return
@@ -70,7 +73,14 @@ function App() {
       <header className="app-header">
         <div className="header-content">
           <h1 className="logo">✈ Flight Tracker</h1>
-          <div className="header-controls">
+          <button
+            className={`hamburger ${menuOpen ? 'open' : ''}`}
+            onClick={() => setMenuOpen(v => !v)}
+            aria-label="Toggle menu"
+          >
+            <span /><span /><span />
+          </button>
+          <div className={`header-controls ${menuOpen ? 'open' : ''}`}>
             <select
               className="airport-select"
               value={selectedAirport?.id || ''}

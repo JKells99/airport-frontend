@@ -141,6 +141,39 @@ body {
   border-color: var(--accent);
 }
 
+/* ── Hamburger (mobile only) ── */
+
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ── Nav ── */
 
 nav {
@@ -411,45 +444,157 @@ main {
 
 /* ── Admin page ── */
 
-.admin-page {
-  padding-bottom: 48px;
+.admin-layout {
+  display: flex;
+  min-height: calc(100vh - 80px);
 }
 
-.admin-title {
-  font-size: 26px;
+.admin-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar-title {
+  font-size: 18px;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 24px;
+  padding: 0 20px 16px;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
 }
 
-.admin-tabs {
+.admin-nav {
   display: flex;
-  gap: 4px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  padding: 8px 0;
 }
 
-.admin-tab {
+.admin-nav-group {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 16px 20px 6px;
+}
+
+.admin-nav-item {
   background: transparent;
-  border: 1px solid var(--border);
+  border: none;
   color: var(--text-secondary);
-  padding: 8px 18px;
-  border-radius: 8px;
+  padding: 9px 20px;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  text-align: left;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
 }
 
-.admin-tab:hover {
+.admin-nav-item:hover {
   color: var(--text-primary);
-  border-color: var(--text-muted);
+  background: var(--bg-hover);
 }
 
-.admin-tab.active {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
+.admin-nav-item.active {
+  color: var(--accent);
+  background: rgba(99, 102, 241, 0.08);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 24px 32px 48px;
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 4px 12px;
+    gap: 4px;
+  }
+
+  .admin-nav-group {
+    width: 100%;
+    padding: 8px 8px 2px;
+  }
+
+  .admin-nav-item {
+    padding: 6px 14px;
+    border-left: none;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .admin-nav-item.active {
+    border-left-color: transparent;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+  }
+
+  .admin-content {
+    padding: 16px;
+  }
+
+  .entity-table-header {
+    display: none;
+  }
+
+  .entity-table-row {
+    display: flex !important;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .entity-table-row .col {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .entity-table-row .col::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .entity-table-row .col.actions {
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 4px;
+  }
+
+  .entity-table-row .col.actions::before {
+    display: none;
+  }
 }
 
 .entity-panel {
@@ -704,13 +849,142 @@ main {
   }
 
   .header-content {
-    flex-direction: column;
+    flex-wrap: wrap;
     height: auto;
-    padding: 16px 0;
+    padding: 12px 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .header-controls {
+    display: none;
+    width: 100%;
+    flex-direction: column;
     gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+  }
+
+  .header-controls.open {
+    display: flex;
+  }
+
+  .header-controls nav {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .header-controls nav a {
+    padding: 10px 16px;
+  }
+
+  .header-controls .airport-select {
+    width: 100%;
+  }
+
+  .header-controls .user-info {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
 
   .entity-form {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Flight Details ── */
+
+.flight-details {
+  padding: 8px 0;
+}
+
+.flight-details h3 {
+  color: var(--text-primary);
+  margin: 12px 0;
+  font-size: 1.3rem;
+}
+
+.flight-details h4 {
+  color: var(--text-primary);
+  margin: 20px 0 8px;
+}
+
+.flight-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.info-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.info-value {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.info-sub {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* ── Add Passenger to Flight ── */
+
+.add-passenger-flight h3 {
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.user-management h3 {
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.role-badge.admin {
+  background: rgba(99, 102, 241, 0.2);
+  color: #818cf8;
+}
+
+.role-badge.user {
+  background: rgba(107, 114, 128, 0.2);
+  color: #9ca3af;
+}
+
+.success-msg {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
 }

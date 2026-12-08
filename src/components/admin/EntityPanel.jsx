@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '../../services/AdminAPICalls';
 import EntityForm from './EntityForm';
 
-export default function EntityPanel({ entity }) {
+export default function EntityPanel({ entity, onViewFlight }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -103,7 +103,7 @@ export default function EntityPanel({ entity }) {
             style={{ gridTemplateColumns: `repeat(${entity.columns.length + (hasActions ? 1 : 0)}, 1fr)` }}
           >
             {entity.columns.map(col => (
-              <span key={col} className="col">
+              <span key={col} className="col" data-label={col}>
                 {col === 'status' && statusEditing === item.id ? (
                   <span className="status-edit-inline">
                     <select
@@ -124,9 +124,12 @@ export default function EntityPanel({ entity }) {
               </span>
             ))}
             {hasActions && (
-              <span className="col actions">
+              <span className="col actions" data-label="Actions">
                 {entity.canChangeStatus && statusEditing !== item.id && (
                   <button className="btn-status" onClick={() => startStatusChange(item)}>Change Status</button>
+                )}
+                {entity.key === 'flights' && onViewFlight && (
+                  <button className="btn-edit" onClick={() => onViewFlight(item.id)}>View</button>
                 )}
                 {entity.canEdit && <button className="btn-edit" onClick={() => startEdit(item)}>Edit</button>}
                 {entity.canDelete && <button className="btn-delete" onClick={() => handleDelete(item.id)}>Delete</button>}
