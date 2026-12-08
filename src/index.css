@@ -980,6 +980,188 @@ main {
   color: #9ca3af;
 }
 
+/* ── Weather widget ── */
+
+.weather-widget {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.weather-widget.weather-loading,
+.weather-widget.weather-error {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.weather-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.weather-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weather-temp {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.weather-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.weather-details {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.weather-detail {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.weather-gusts {
+  color: var(--status-warning);
+  font-weight: 600;
+}
+
+.weather-city {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .weather-widget {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .weather-details {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .weather-city {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* ── Kiosk / Fullscreen mode ── */
+
+.kiosk-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.kiosk-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.kiosk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 48px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.kiosk-airport {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.kiosk-clock {
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.kiosk-exit {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: all 0.2s;
+}
+
+.kiosk-exit:hover {
+  opacity: 1;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.app.kiosk .app-header {
+  display: none;
+}
+
+.app.kiosk main {
+  max-width: 100%;
+  margin: 0;
+  padding: 32px 48px;
+}
+
+.app.kiosk .weather-temp {
+  font-size: 28px;
+}
+
+.app.kiosk .board-header {
+  font-size: 14px;
+  padding: 16px 28px;
+}
+
+.app.kiosk .flight-row {
+  font-size: 18px;
+  padding: 20px 28px;
+}
+
+.app.kiosk .col-flight {
+  font-size: 20px;
+}
+
+.app.kiosk .col-status {
+  font-size: 18px;
+}
+
 .success-msg {
   background: rgba(16, 185, 129, 0.15);
   color: #10b981;
