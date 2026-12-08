@@ -27,10 +27,18 @@ export default function EntityForm({ fields, initial, onSubmit, submitLabel }) {
   }, [fields]);
 
   function handleChange(name, value, type) {
-    setFormData(prev => ({
-      ...prev,
-      [name]: (type === 'number' || type === 'select') ? (value === '' ? '' : Number(value)) : value,
-    }));
+    setFormData(prev => {
+      const updated = {
+        ...prev,
+        [name]: (type === 'number' || type === 'select') ? (value === '' ? '' : Number(value)) : value,
+      };
+      fields.forEach(f => {
+        if (f.filterBy && f.filterBy.field === name) {
+          updated[f.name] = '';
+        }
+      });
+      return updated;
+    });
   }
 
   async function handleSubmit(e) {
@@ -61,7 +69,15 @@ export default function EntityForm({ fields, initial, onSubmit, submitLabel }) {
               required
             >
               <option value="">Select {f.label}</option>
-              {(options[f.source] || []).map(item => (
+              {(options[f.source] || [])
+                .filter(item => {
+                  if (!f.filterBy) return true;
+                  const selectedVal = formData[f.filterBy.field];
+                  if (!selectedVal) return false;
+                  const val = f.filterBy.key.split('.').reduce((o, k) => o?.[k], item);
+                  return val === Number(selectedVal);
+                })
+                .map(item => (
                 <option key={item.id} value={item.id}>
                   {f.displayKey(item)}
                 </option>

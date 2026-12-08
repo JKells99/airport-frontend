@@ -90,9 +90,11 @@ export default function EntityPanel({ entity, onViewFlight }) {
 
       <div className="entity-table">
         <div className="entity-table-header" style={{ gridTemplateColumns: `repeat(${entity.columns.length + (hasActions ? 1 : 0)}, 1fr)` }}>
-          {entity.columns.map(col => (
-            <span key={col} className="col">{col}</span>
-          ))}
+          {entity.columns.map(col => {
+            const colKey = typeof col === 'object' ? col.key : col;
+            const colLabel = typeof col === 'object' ? col.label : col;
+            return <span key={colKey} className="col">{colLabel}</span>;
+          })}
           {hasActions && <span className="col">Actions</span>}
         </div>
         {items.length === 0 && <div className="empty">No items found</div>}
@@ -102,9 +104,13 @@ export default function EntityPanel({ entity, onViewFlight }) {
             className="entity-table-row"
             style={{ gridTemplateColumns: `repeat(${entity.columns.length + (hasActions ? 1 : 0)}, 1fr)` }}
           >
-            {entity.columns.map(col => (
-              <span key={col} className="col" data-label={col}>
-                {col === 'status' && statusEditing === item.id ? (
+            {entity.columns.map(col => {
+              const colKey = typeof col === 'object' ? col.key : col;
+              const colLabel = typeof col === 'object' ? col.label : col;
+              const colRender = typeof col === 'object' ? col.render : null;
+              return (
+              <span key={colKey} className="col" data-label={colLabel}>
+                {colKey === 'status' && statusEditing === item.id ? (
                   <span className="status-edit-inline">
                     <select
                       className="status-select"
@@ -119,10 +125,11 @@ export default function EntityPanel({ entity, onViewFlight }) {
                     <button className="btn-cancel-sm" onClick={() => setStatusEditing(null)}>X</button>
                   </span>
                 ) : (
-                  typeof item[col] === 'object' ? JSON.stringify(item[col]) : String(item[col] ?? '')
+                  colRender ? colRender(item) : typeof item[colKey] === 'object' ? JSON.stringify(item[colKey]) : String(item[colKey] ?? '')
                 )}
               </span>
-            ))}
+              );
+            })}
             {hasActions && (
               <span className="col actions" data-label="Actions">
                 {entity.canChangeStatus && statusEditing !== item.id && (
