@@ -55,8 +55,9 @@ const ENTITIES = [
     label: 'Gates',
     fields: [
       { name: 'name', label: 'Gate Name', type: 'text' },
+      { name: 'airportId', label: 'Airport', type: 'select', source: 'airports', displayKey: item => item.name },
     ],
-    columns: ['id', 'name'],
+    columns: ['id', 'name', 'airportId'],
     canEdit: true,
     canDelete: true,
   },
