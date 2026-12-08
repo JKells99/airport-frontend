@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Link, Route, Routes, useLocation, Navigate } from 'react-router-dom'
 import { fetchAirports } from './services/FlightAPICalls'
 import { getMe } from './services/AuthAPICalls'
@@ -7,6 +7,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Admin from './pages/Admin'
 import ThemeToggle from './components/ThemeToggle'
+import WeatherWidget from './components/WeatherWidget'
 
 function App() {
   const location = useLocation()
@@ -16,6 +17,24 @@ function App() {
   const [authLoading, setAuthLoading] = useState(true)
   const [tokenVersion, setTokenVersion] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [kiosk, setKiosk] = useState(false)
+
+  function toggleKiosk() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {})
+    } else {
+      document.exitFullscreen().catch(() => {})
+    }
+    setKiosk(k => !k)
+  }
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) setKiosk(false)
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange)
+  }, [])
 
   useEffect(() => {
     const token = sessionStorage.getItem('token')
@@ -46,6 +65,15 @@ function App() {
       .catch(() => {})
   }, [user])
 
+  const [clock, setClock] = useState('')
+  useEffect(() => {
+    if (!kiosk) return
+    const tick = () => setClock(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }))
+    tick()
+    const id = setInterval(tick, 1000)
+    return () => clearInterval(id)
+  }, [kiosk])
+
   function handleLogout() {
     sessionStorage.removeItem('token')
     setUser(null)
@@ -69,7 +97,14 @@ function App() {
   }
 
   return (
-    <div className="app">
+    <div className={`app ${kiosk ? 'kiosk' : ''}`}>
+      {kiosk && (
+        <div className="kiosk-bar">
+          <span className="kiosk-airport">✈ {selectedAirport?.code || ''} — {selectedAirport?.name || 'Flight Tracker'}</span>
+          <span className="kiosk-clock">{clock}</span>
+          <button className="kiosk-exit" onClick={toggleKiosk}>Exit Kiosk</button>
+        </div>
+      )}
       <header className="app-header">
         <div className="header-content">
           <h1 className="logo">✈ Flight Tracker</h1>
@@ -112,11 +147,17 @@ function App() {
               <span className="user-email">{user.email}</span>
               <button className="logout-btn" onClick={handleLogout}>Logout</button>
               <ThemeToggle />
+              <button className="kiosk-btn" onClick={toggleKiosk} aria-label="Toggle kiosk mode" title="Kiosk mode">
+                {kiosk ? '✕' : '🖥'}
+              </button>
             </div>
           </div>
         </div>
       </header>
       <main>
+        {selectedAirport && (
+          <WeatherWidget airportName={selectedAirport.name} />
+        )}
         <Routes>
           {selectedAirport && (
             <>
