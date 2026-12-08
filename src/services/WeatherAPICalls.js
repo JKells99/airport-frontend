@@ -1,3 +1,5 @@
+import { WEATHER_API_URL } from './config';
+
 const WMO_CODES = {
   0: { desc: 'Clear sky', icon: '☀️' },
   1: { desc: 'Mainly clear', icon: '🌤️' },
@@ -46,7 +48,7 @@ export async function fetchWeather(airportName) {
     timezone: 'auto',
   });
 
-  const res = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+  const res = await fetch(`${WEATHER_API_URL}/v1/forecast?${params}`);
   if (!res.ok) throw new Error('Weather fetch failed');
   const data = await res.json();
 
