@@ -1,4 +1,4 @@
-import { WEATHER_API_URL } from './config';
+import { WEATHER_API_URL,GEOCODING_API_URL } from './config';
 
 const WMO_CODES = {
   0: { desc: 'Clear sky', icon: '☀️' },
@@ -26,7 +26,7 @@ const WMO_CODES = {
 
 async function geocode(query) {
   const res = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1`
+    `${GEOCODING_API_URL}/v1/search?name=${encodeURIComponent(query)}&count=1`
   );
   if (!res.ok) throw new Error('Geocoding failed');
   const data = await res.json();

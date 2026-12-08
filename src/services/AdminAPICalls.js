@@ -28,6 +28,8 @@ export const api = {
     create: (body) => request('POST', '/flights', body),
     update: (id, body) => request('PATCH', `/flights/${id}`, body),
     addPassenger: (flightId, passengerId) => request('PATCH', `/flights/${flightId}/add-passenger/${passengerId}`),
+    removePassenger: (flightId, passengerId) => request('PATCH', `/flights/${flightId}/remove-passenger/${passengerId}`),
+    delete: (id) => request('DELETE', `/flights/${id}`),
   },
   airports: {
     getAll: () => request('GET', '/airports'),

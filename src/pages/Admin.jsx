@@ -20,7 +20,7 @@ const ENTITIES = [
     ],
     columns: ['id', 'flightNumber', 'status'],
     canEdit: false,
-    canDelete: false,
+    canDelete: true,
     canChangeStatus: true,
     statuses: ['Scheduled', 'Boarding', 'Departed', 'In Flight', 'Landed', 'Arrived', 'Delayed', 'Cancelled'],
   },

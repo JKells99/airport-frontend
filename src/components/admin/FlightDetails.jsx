@@ -6,13 +6,22 @@ export default function FlightDetails({ flightId, onBack }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
+  function loadFlight() {
     setLoading(true);
     api.flights.getOne(flightId)
       .then(data => { setFlight(data); setError(null); })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
+  }
+
+  useEffect(() => {
+    loadFlight();
   }, [flightId]);
+
+  async function handleRemovePassenger(passengerId) {
+    await api.flights.removePassenger(flightId, passengerId);
+    loadFlight();
+  }
 
   if (loading) return <div className="loading">Loading...</div>;
   if (error) return <div className="error">Error: {error}</div>;
@@ -53,18 +62,22 @@ export default function FlightDetails({ flightId, onBack }) {
       <h4>Passengers ({flight.passengers?.length || 0})</h4>
       {flight.passengers?.length > 0 ? (
         <div className="entity-table">
-          <div className="entity-table-header" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+          <div className="entity-table-header" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
             <span className="col">ID</span>
             <span className="col">Name</span>
             <span className="col">Email</span>
             <span className="col">Phone</span>
+            <span className="col">Actions</span>
           </div>
           {flight.passengers.map(p => (
-            <div key={p.id} className="entity-table-row" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+            <div key={p.id} className="entity-table-row" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
               <span className="col" data-label="ID">{p.id}</span>
               <span className="col" data-label="Name">{p.firstName} {p.lastName}</span>
               <span className="col" data-label="Email">{p.email}</span>
               <span className="col" data-label="Phone">{p.phoneNumber}</span>
+              <span className="col actions" data-label="Actions">
+                <button className="btn-delete" onClick={() => handleRemovePassenger(p.id)}>Remove</button>
+              </span>
             </div>
           ))}
         </div>
